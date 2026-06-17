@@ -1,6 +1,6 @@
 # Introduction
 run postfix with smtp authentication (sasldb) in a docker container.
-with STARTLS and OpenDKIM support.
+with STARTTLS and OpenDKIM support.
 
 # STARTTLS
 Repository contains sample key and crt for postfix. Create your own keys with:
@@ -36,10 +36,10 @@ Use the ENV in the `docker-compose.yml`
 
 
 # TEST MAIL Port 25
-STARTLS is not supported on port 25
+STARTTLS is not supported on port 25
 ```bash
-./smtptest.py -v -n 25 -t -u ivan.buetler -p EBp5CJNcykf7cgmb <sender-mail> <recipient-mail> <hostname> 
-./smtptest.py -v -n 25 -t -u no-reply -p FIj8qVxZXINXjJOC <sender-mail> <recipient-mail> <hostname> 
+./smtptest.py -v -n 25 -u ivan.buetler -p EBp5CJNcykf7cgmb <sender-mail> <recipient-mail> <hostname>
+./smtptest.py -v -n 25 -u no-reply -p FIj8qVxZXINXjJOC <sender-mail> <recipient-mail> <hostname>
 ```
 
 or
@@ -49,10 +49,10 @@ swaks --to <recipient-mail> --from <sender-mail> --server localhost --port 25
 ```
 
 # TEST MAIL Port 587
-STARTLS is supported on port 587
+STARTTLS is supported on port 587
 ```bash
-./smtptest.py -v -n 587 -t -u ivan.buetler -p EBp5CJNcykf7cgmb <sender-mail> <recipient-mail> <hostname> 
-./smtptest.py -v -n 587 -t -u no-reply -p FIj8qVxZXINXjJOC <sender-mail> <recipient-mail> <hostname> 
+./smtptest.py -v -n 587 -t -u ivan.buetler -p EBp5CJNcykf7cgmb <sender-mail> <recipient-mail> <hostname>
+./smtptest.py -v -n 587 -t -u no-reply -p FIj8qVxZXINXjJOC <sender-mail> <recipient-mail> <hostname>
 ```
 
 or
@@ -65,5 +65,4 @@ swaks --port 587 --tls \
 --from <sender-mail> \
 --server localhost
 ```
-
 

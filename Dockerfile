@@ -10,4 +10,4 @@ RUN apk add --no-cache --update \
         openssl opendkim opendkim-utils syslog-ng ca-certificates tzdata musl musl-utils
 
 # Expose the ports for postfix
-EXPOSE 25
+EXPOSE 25 587
