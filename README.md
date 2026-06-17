@@ -27,8 +27,8 @@ Configure SMTP Users in your `docker-compose.yml`. The accounts will be created 
       TZ: Europe/Zurich
       # Uncomment to enable debugging messages:
       #LOGXI: '*'
-      maildomain: hacking-lab.com
-      smtp_user: ivan.buetler:EBp5CJNcykf7cgmb,no-reply:FIj8qVxZXINXjJOC
+      maildomain: example.test
+      smtp_user: alice:change-me-alice,no-reply:change-me-no-reply
 ```
 
 # MAILDOMAIN
@@ -38,8 +38,8 @@ Use the ENV in the `docker-compose.yml`
 # TEST MAIL Port 25
 STARTTLS is not supported on port 25
 ```bash
-./smtptest.py -v -n 25 -u ivan.buetler -p EBp5CJNcykf7cgmb <sender-mail> <recipient-mail> <hostname>
-./smtptest.py -v -n 25 -u no-reply -p FIj8qVxZXINXjJOC <sender-mail> <recipient-mail> <hostname>
+./smtptest.py -v -n 25 -u alice -p change-me-alice <sender-mail> <recipient-mail> <hostname>
+./smtptest.py -v -n 25 -u no-reply -p change-me-no-reply <sender-mail> <recipient-mail> <hostname>
 ```
 
 or
@@ -51,18 +51,17 @@ swaks --to <recipient-mail> --from <sender-mail> --server localhost --port 25
 # TEST MAIL Port 587
 STARTTLS is supported on port 587
 ```bash
-./smtptest.py -v -n 587 -t -u ivan.buetler -p EBp5CJNcykf7cgmb <sender-mail> <recipient-mail> <hostname>
-./smtptest.py -v -n 587 -t -u no-reply -p FIj8qVxZXINXjJOC <sender-mail> <recipient-mail> <hostname>
+./smtptest.py -v -n 587 -t -u alice -p change-me-alice <sender-mail> <recipient-mail> <hostname>
+./smtptest.py -v -n 587 -t -u no-reply -p change-me-no-reply <sender-mail> <recipient-mail> <hostname>
 ```
 
 or
 
 ```bash
 swaks --port 587 --tls \
---auth LOGIN --auth-user ivan.buetler \
---auth-password EBp5CJNcykf7cgmb \
+--auth LOGIN --auth-user alice \
+--auth-password change-me-alice \
 --to <recipient-mail> \
 --from <sender-mail> \
 --server localhost
 ```
-

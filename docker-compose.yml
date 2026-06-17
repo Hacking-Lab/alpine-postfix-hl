@@ -9,8 +9,8 @@ services:
       TZ: Europe/Zurich
       # Uncomment to enable debugging messages:
       #LOGXI: '*'
-      maildomain: hacking-lab.com
-      smtp_user: ivan.buetler:EBp5CJNcykf7cgmb,no-reply:FIj8qVxZXINXjJOC
+      maildomain: example.test
+      smtp_user: alice:change-me-alice,no-reply:change-me-no-reply
     ports:
       - "25:25"
       - "587:587"
