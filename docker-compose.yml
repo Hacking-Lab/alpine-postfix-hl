@@ -6,11 +6,14 @@ services:
     build: .
     restart: always
     environment:
-      TZ: Europe/Zurich
+      - TZ=Europe/Zurich
       # Uncomment to enable debugging messages:
       #LOGXI: '*'
-      maildomain: example.test
-      smtp_user: alice:change-me-alice,no-reply:change-me-no-reply
+      - maildomain=example.test
+      - smtp_user=alice:change-me-alice,no-reply:change-me-no-reply
+      - HL_USER_USERNAME=hacker
+      - HL_USER_PASSWORD=compass
+      - GOLDNUGGET=FLAG{hl-smoke-test}
     ports:
       - "25:25"
       - "587:587"
