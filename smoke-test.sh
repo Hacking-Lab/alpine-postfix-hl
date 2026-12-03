@@ -9,9 +9,6 @@ cleanup() {
   docker rm -f "$container" >/dev/null 2>&1 || true
 }
 
-cleanup
-trap cleanup EXIT
-
 docker build -t "$image" .
 
 docker run -d \
@@ -19,12 +16,19 @@ docker run -d \
   -e maildomain=example.test \
   -e smtp_user=alice:change-me-alice,no-reply:change-me-no-reply \
   "$image" >/dev/null
+trap cleanup EXIT
 
-sleep 3
+for ((attempt=0; attempt<60; attempt++)); do
+  listeners=$(docker exec "$container" netstat -ltn) || break
+  if [[ $listeners == *":25 "* && $listeners == *":587 "* && $listeners == *"127.0.0.1:12301 "* ]]; then
+    break
+  fi
+  sleep 1
+done
 
 docker logs "$container"
 
-docker exec "$container" sh -lc '
+docker exec "$container" sh -ec '
   netstat -ltn | grep -q ":25 "
   netstat -ltn | grep -q ":587 "
   netstat -ltn | grep -q "127.0.0.1:12301 "
